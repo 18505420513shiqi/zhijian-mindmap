@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>枝间 · Markdown 思维导图</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <header class="bar">
+    <div><h1>枝间</h1><p>Markdown 思维导图</p></div>
+    <div class="actions">
+      <button id="import">导入文件</button>
+      <input type="file" accept=".md,.markdown,.txt" hidden aria-label="导入 Markdown 文件">
+      <details>
+        <summary>导出 <span aria-hidden="true">↗</span></summary>
+        <div class="menu">
+          <button id="markdown">Markdown 文件</button>
+          <button id="html">交互式 HTML</button>
+          <p>HTML 单文件，可离线打开</p>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main>
+    <div class="intro">把文字的脉络，轻轻展开。<small>无需登录 · 内容仅存于此浏览器</small></div>
+    <nav aria-label="切换工作区域">
+      <button aria-pressed="true">编辑</button><button aria-pressed="false">导图</button>
+    </nav>
+    <div class="panes">
+      <section aria-label="Markdown 编辑区">
+        <header><label for="text">Markdown</label><small role="status">本地草稿</small></header>
+        <textarea id="text" placeholder="输入 Markdown，开始生成导图" spellcheck="false" aria-describedby="help"></textarea>
+        <footer><span id="help"># 标题搭结构 · - 列表添细节</span><span id="count"></span></footer>
+      </section>
+      <section aria-label="思维导图预览">
+        <header><span>思维导图</span><small>实时预览</small></header>
+        <div class="canvas">
+          <svg aria-label="思维导图"></svg>
+          <div hidden id="empty">＋<p>输入 Markdown，开始生成导图</p></div>
+        </div>
+        <div class="tools">
+          <button id="plus" title="放大导图">＋</button>
+          <button id="minus" title="缩小导图">−</button>
+          <button id="fit">适应画布</button><i></i>
+          <button id="expand">全部展开</button>
+          <button id="collapse">全部折叠</button>
+        </div>
+        <footer>拖动画布 · 滚轮缩放 · 点击节点圆点展开或折叠</footer>
+      </section>
+    </div>
+    <p id="message" role="status">随手写下想法，其余交给结构。</p>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
